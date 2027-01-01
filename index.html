@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      try {
+        if (localStorage.getItem('motorscope-motion') === 'off') document.documentElement.dataset.motion = 'off'
+        const theme = localStorage.getItem('motorscope-theme')
+        if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme
+      } catch { /* Follow the device preference. */ }
+    </script>
+    <meta name="theme-color" content="#101f39" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2351e0ce'/%3E%3Cpath d='M4 17h6l4-11 5 20 3-13 3 4h3' fill='none' stroke='%23082542' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>MotorScope · Electric asset monitor</title>
+  </head>
+  <body>
+    <noscript>Enable JavaScript to view MotorScope.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

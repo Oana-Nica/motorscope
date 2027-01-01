@@ -1,0 +1,29 @@
+.forecast-trigger { display: inline-flex; align-items: center; gap: .25rem; text-align: left; color: var(--action); font-weight: 550; }
+.forecast-trigger svg { flex: none; }
+.forecast-trigger:hover { text-decoration: underline; }
+body:has(.forecast-drawer[open]) { overflow: hidden; }
+.forecast-drawer {
+  box-sizing: border-box; margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(26rem, 100%); max-width: none;
+  padding: clamp(1.2rem,4vw,1.8rem); background: var(--surface); color: var(--ink); box-shadow: -8px 0 48px #03132a26;
+}
+.forecast-drawer::backdrop { background: #06172b73; }
+.forecast-drawer header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.forecast-drawer header h2 { font-size: 1.1rem; font-weight: 650; }
+.forecast-details { font-size: .88rem; }
+.risk-summary {
+  display: flex; align-items: center; gap: .85rem; margin: 1rem 0 .6rem; padding: .75rem;
+  border-radius: .8rem; background: var(--page); font-size: .83rem;
+}
+.risk-meter { flex: none; display: grid; place-items: center; width: 4.75rem; }
+.risk-meter > * { grid-area: 1/1; }
+.risk-meter strong { font-size: 1.1rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.forecast-details h3 { margin: 1.25rem 0 .6rem; font-weight: 650; }
+.forecast-details li::marker { color: var(--action); font-weight: 600; }
+.anomaly-list { margin-left: .35rem; }
+.anomaly-list li { position: relative; padding-left: 1rem; }
+.anomaly-list li:not(:last-child) { border-left: 1px solid var(--line); padding-bottom: .9rem; }
+.anomaly-list li::before {
+  content: ''; position: absolute; left: -.27rem; top: .4rem; width: .5rem; height: .5rem;
+  background: var(--action); border-radius: 50%; box-shadow: 0 0 0 3px var(--tint);
+}
+.anomaly-list strong { font-weight: 600; }
